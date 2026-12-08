@@ -1,32 +1,37 @@
-# My Advent of AI Slop entry
+# Elvish, card by card
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+Day 8 of [Advent of AI Slop](https://advent-of-slop.quesma.com), "Learning languages": flashcards for Tolkien's
+Quenya and Sindarin.
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+Page: https://jakozaur.github.io/advent-of-slop-08-learning-languages/
 
-## Publishing
+- 223 cards: words, sentences, grammar rules and lore, from the course introduction and its first 12 lessons.
+- Each card is answered with "I don't know" (back in a minute), "First time" (back in 10 minutes; offered only on
+  a card you have not seen) or "I knew it" (back in 1, 3, 7, 16, 35, then 90 days).
+- Progress is kept in the browser (`localStorage`). Cards that are due come first; new ones arrive 10 at a time.
+- Filter by language and by lesson. Keys: Space shows the answer, 1 to 3 rate it.
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+## Sources
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+- [Elvish: A Latinum Institute Middle-Earth Language Course](https://latinum.substack.com/p/introduction-to-the-elvish-language):
+  the introduction and lessons 1 to 12. All facts, examples, translations and pronunciation hints on the cards
+  come from there. The course states its original lesson content is CC0. Some forms are the course's own
+  Neo-Elvish reconstructions, and where a lesson contradicts itself the card says so in its note.
+- The languages themselves are the work of J.R.R. Tolkien.
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+## How it was made
 
-## More
+- Model: Claude Fable 5.2. Agent: Claude Code.
+- The cards were drafted by one sub-agent per lesson and then checked against the lesson text by a second one
+  (24 sub-agents, about 1.2M tokens). Repeated words across lessons were then removed.
+- The page itself (Vite, TypeScript, no libraries) was written in the main session; its tokens were not measured.
 
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
-
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+## Commands
 
 ```sh
 pnpm install
 pnpm dev      # http://localhost:5173/
 pnpm build
 ```
+
+Details for agents: [AGENTS.md](AGENTS.md).
